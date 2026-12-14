@@ -1,7 +1,9 @@
+import { useLanguage } from "../language";
 import ProjectCard from "./ProjectCard";
 import { projects } from "../data/proyect";
 
 function Projects() {
+  const t = useLanguage();
   return (
     <section id="proyectos">
 
@@ -10,12 +12,11 @@ function Projects() {
         <p>Portfolio</p>
 
         <h2>
-          Mis proyectos
+          {t("Mis proyectos", "My projects")}
         </h2>
 
         <p>
-          Una selección de sitios web y aplicaciones
-          que he desarrollado.
+          {t("Una selección de sitios web y aplicaciones que he desarrollado.", "A selection of websites and applications I’ve built.")}
         </p>
 
       </div>
@@ -33,6 +34,7 @@ function Projects() {
             key={project.title}
             index={index + 1}
             {...project}
+            description={t(project.description, project.descriptionEn)}
           />
         ))}
       </div>

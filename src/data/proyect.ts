@@ -2,6 +2,7 @@ export interface Project {
   title: string;
   type: string;
   description: string;
+  descriptionEn: string;
   technologies: string[];
   image: string;
   url: string;
@@ -11,6 +12,7 @@ export const projects: Project[] = [
   {
     title: "Laboratorio John Martin",
     type: "WordPress",
+    descriptionEn: "A custom website with a product catalog.",
     description:
       "Desarrollo y personalización de sitio web con catálogo de productos.",
     technologies: [
@@ -24,6 +26,7 @@ export const projects: Project[] = [
   },    {
     title: "Liugong Córdoba",
     type: "WordPress",
+    descriptionEn: "A custom website.",
     description:
       "Sitio web personalizado.",
     technologies: [
@@ -39,8 +42,9 @@ export const projects: Project[] = [
   {
     title: "JR Auto Electric",
     type: "WordPress",
+    descriptionEn: "A website integrated with a tailored system for documents, inventory, customer accounts and orders.",
     description:
-      "Sitio web con integracion de sistema adaptado al cliete con informacion de documentos eh inventario de stock, informcion de cuentas de clientes y pedidos.",
+      "Sitio web integrado con un sistema a medida para gestionar documentos, inventario, cuentas de clientes y pedidos.",
     technologies: [
       "WordPress",
       "Elementor",
@@ -53,6 +57,7 @@ export const projects: Project[] = [
     {
     title: "Supermercado Caracol",
     type: "WordPress",
+    descriptionEn: "A custom website.",
     description:
       "Sitio web personalizado.",
     technologies: [
@@ -66,6 +71,7 @@ export const projects: Project[] = [
    {
     title: "Grivelaberturas",
     type: "WordPress",
+    descriptionEn: "A custom website.",
     description:
       "Sitio web personalizado.",
     technologies: [
@@ -80,6 +86,7 @@ export const projects: Project[] = [
    {
     title: "Abercor",
     type: "WordPress",
+    descriptionEn: "A custom website.",
     description:
       "Sitio web personalizado.",
     technologies: [

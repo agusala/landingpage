@@ -1,3 +1,4 @@
+import { useLanguage } from "../language";
 import { useEffect, useRef } from "react";
 
 interface ProjectCardProps {
@@ -17,6 +18,7 @@ function ProjectCard({
   technologies,
   url,
 }: ProjectCardProps) {
+  const t = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const scalerRef = useRef<HTMLDivElement>(null);
 
@@ -49,7 +51,9 @@ function ProjectCard({
         <div className="iframe-scaler" ref={scalerRef}>
           <iframe
             src={url}
-            title={`Vista previa en vivo de ${title}`}
+            sandbox="allow-scripts"
+            referrerPolicy="no-referrer"
+            title={t("Vista previa de ", "Preview of ") + title}
             loading="lazy"
             tabIndex={-1}
           />
@@ -74,7 +78,7 @@ function ProjectCard({
           target="_blank"
           rel="noopener noreferrer"
         >
-          Ver proyecto
+          {t("Ver proyecto", "View project")}
         </a>
       </div>
     </article>

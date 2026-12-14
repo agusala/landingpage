@@ -1,4 +1,6 @@
+import { useLanguage } from "../language";
 function Footer() {
+  const t = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -7,7 +9,7 @@ function Footer() {
       <div className="footer-inner">
         <span className="footer-mark">⚠</span>
         <p className="footer-copy">
-          © {year} <span>Agustín Sala</span> — Todos los derechos reservados.
+          © {year} <span>Agustín Sala</span> — {t("Todos los derechos reservados.", "All rights reserved.")}
         </p>
         <span className="footer-mark">⚠</span>
       </div>

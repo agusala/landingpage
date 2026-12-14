@@ -1,19 +1,20 @@
+import { useLanguage } from "../language";
 import { education } from "../data/education";
 
 function Education() {
+  const t = useLanguage();
   return (
     <section id="formacion">
 
       <div>
-        <p>Formación</p>
+        <p>{t("Formación", "Education")}</p>
 
         <h2>
-          Educación y certificaciones
+          {t("Educación y certificaciones", "Education and certifications")}
         </h2>
 
         <p>
-          Mi camino de formación como desarrollador,
-          en constante actualización.
+          {t("Mi camino de formación como desarrollador, en constante actualización.", "How I keep learning and growing as a developer.")}
         </p>
       </div>
 
@@ -30,14 +31,14 @@ function Education() {
                   : "education-status"
               }
             >
-              {item.status}
+              {t(item.status, item.status === "En curso" ? "In progress" : "Completed")}
             </span>
 
-            <h3>{item.title}</h3>
+            <h3>{t(item.title, item.titleEn)}</h3>
 
             <p className="education-institution">{item.institution}</p>
-            <p className="education-period">{item.period}</p>
-            <p className="education-description">{item.description}</p>
+            <p className="education-period">{t(item.period, item.period.replace("Actualidad", "Present"))}</p>
+            <p className="education-description">{t(item.description, item.descriptionEn)}</p>
           </article>
         ))}
       </div>

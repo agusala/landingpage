@@ -11,6 +11,7 @@ import "aos/dist/aos.css";
 import "./App.css";
 import { useEffect } from "react";
 import Footer from "./components/Footer";
+import { Analytics } from '@vercel/analytics/react';
 
 AOS.init();
 
@@ -22,6 +23,7 @@ function App() {
       <Navbar />
 
       <main>
+        <Analytics />
         <Hero />
         <About />
         <Education />

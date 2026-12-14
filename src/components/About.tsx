@@ -1,4 +1,6 @@
+import { useLanguage } from "../language";
 function About() {
+  const t = useLanguage();
   return (
     <section id="sobre-mi">
 
@@ -6,26 +8,26 @@ function About() {
 
         <div className="about-photo">
           <img
-            src="/images/yo2.png"
+            alt="Agustín Sala" src="/images/yo2.png"
           />
         </div>
 
         <div className="about-content">
 
-          <p>Sobre mí</p>
+          <p>{t("Sobre mí", "About me")}</p>
 
           <h2>
-            Desarrollo soluciones digitales a medida.
+            {t("Desarrollo soluciones digitales a medida.", "I build custom digital solutions.")}
           </h2>
 
           <p>
-Soy desarrollador <strong>Full Stack</strong>  y estudiante de Desarrollo de Software. Me enfoco en crear soluciones digitales modernas, funcionales y escalables, combinando buenas prácticas de ingeniería con las tecnologías más demandadas del mercado.
-
-A lo largo de mi trayectoria he colaborado de forma freelance en diversos proyectos, aportando dedicación y adaptándome a lo que cada cliente necesita. Actualmente, continúo capacitándome de forma constante.
+{t("Soy desarrollador ", "I’m a ")}<strong>Full Stack</strong>
+            {t(" y estudiante de Desarrollo de Software. Creo soluciones digitales modernas, funcionales y escalables con buenas prácticas de ingeniería.", " developer and software development student. I use sound engineering practices to build modern, practical solutions that scale.")}
           </p>
-
           <p>
-—tanto en inglés como en nuevas tecnologías <br/>— y estoy incursionando activamente en la <strong>automatización de procesos</strong> y el desarrollo de <strong>agentes de IA</strong>.
+            {t("Como freelance, trabajé en distintos proyectos adaptándome a las necesidades de cada cliente. Sigo mejorando mi inglés y aprendiendo nuevas tecnologías. Actualmente exploro la ", "As a freelancer, I’ve worked on a range of projects tailored to each client’s needs. I keep improving my English and learning new technologies. I’m currently exploring ")}
+            <strong>{t("automatización de procesos", "process automation")}</strong>
+            {t(" y el desarrollo de ", " and building ")}<strong>{t("agentes de IA", "AI agents")}</strong>.
           </p>
 
         </div>

@@ -268,6 +268,46 @@ nav {
   gap: 28px;
 }
 
+.language-picker {
+  display: flex;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.language-picker button {
+  font: 600 14px 'Oswald', sans-serif;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+}
+
+.language-picker button[aria-pressed="true"] {
+  background: var(--primary-light);
+  color: var(--bg);
+}
+
+.language-picker button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.contact-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 769px) and (max-width: 960px) {
+  .navbar-container { padding: 0 16px; }
+  .navbar-links { gap: 12px; }
+  .navbar-container .navbar-links a { letter-spacing: .4px; }
+}
+
 .navbar-links a {
   position: relative;
 
@@ -1083,18 +1123,12 @@ nav {
 #habilidades > div:first-child h2 {
   max-width: 700px;
 }
-#habilidades > div.skills-grid:last-child {
+
+#habilidades > div:last-child {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center; /* centra las cards, incluso si la última fila queda incompleta */
-  gap: 16px;
+  gap: 12px;
 }
-
-.skill-card {
-  flex: 0 0 auto;
-  width: calc((100% - 5 * 16px) / 6); /* 6 columnas exactas */
-}
-
 
 #habilidades span {
   display: inline-flex;
@@ -1130,14 +1164,6 @@ nav {
   transform: translateY(-5px);
   border-color: var(--primary);
   background: rgba(194,65,12,0.12);
-}
-#habilidades > div:first-child {
-  text-align: center;
-}
-
-#habilidades > div:first-child h2 {
-  margin-left: auto;
-  margin-right: auto;
 }
 
 /* =========================================
@@ -1400,12 +1426,12 @@ nav {
 
 /* GitHub — gris claro con glow blanco */
 .social-github:hover {
-  color: #f6ead9;
-  border-color: rgba(246, 234, 217, 0.5);
-  background: rgba(246, 234, 217, 0.06);
+  color: var(--rust);
+  border-color: rgba(194, 65, 12, 0.55);
+  background: rgba(194, 65, 12, 0.08);
   box-shadow:
     0 14px 34px rgba(0, 0, 0, 0.5),
-    0 0 22px rgba(246, 234, 217, 0.25);
+    0 0 22px rgba(194, 65, 12, 0.35);
 }
 
 /* LinkedIn — azul corporativo */
@@ -1437,6 +1463,14 @@ nav {
     0 14px 34px rgba(0, 0, 0, 0.5),
     0 0 22px rgba(91, 141, 239, 0.3);
 }
+.social-whatsapp:hover {
+  color: #25d366;
+  border-color: rgba(37, 211, 102, 0.55);
+  background: rgba(37, 211, 102, 0.08);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(37, 211, 102, 0.35);
+}
 
 /* ============ Responsive ============ */
 
@@ -1457,13 +1491,7 @@ nav {
     height: 26px;
   }
 }
- #habilidades > div.skills-grid:last-child {
-    gap: 12px;
-  }
 
-  .skill-card {
-    width: calc((100% - 2 * 12px) / 3); /* 3 columnas en celular */
-  }
 /* =========================================
    MODAL DE CONTACTO
 ========================================= */
