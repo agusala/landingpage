@@ -8,7 +8,10 @@ function About() {
 
         <div className="about-photo">
           <img
-            alt="Agustín Sala" src="/images/yo2.png"
+            alt="Agustín Sala" src="/images/yo2-864.webp"
+            srcSet="/images/yo2-432.webp 432w, /images/yo2-864.webp 864w"
+            sizes="(max-width: 1024px) 320px, 428px"
+            width="864" height="576" loading="lazy" decoding="async"
           />
         </div>
 

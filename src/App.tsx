@@ -9,15 +9,13 @@ import Contact from "./components/Contact";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import "./App.css";
-import { useEffect } from "react";
 import Footer from "./components/Footer";
 import { Analytics } from '@vercel/analytics/react';
 
-AOS.init();
+AOS.init({ duration: 650, once: true, disable: matchMedia("(prefers-reduced-motion: reduce)").matches });
 
 function App() {
   return (
-    useEffect(() => {AOS.init({ duration: 1000, once: true });}, []),
     <>
       <Background />
       <Navbar />

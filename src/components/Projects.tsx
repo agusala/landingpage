@@ -16,18 +16,11 @@ function Projects() {
         </h2>
 
         <p>
-          {t("Una selección de sitios web y aplicaciones que he desarrollado.", "A selection of websites and applications I’ve built.")}
+          {t("Desde catálogos de productos hasta sistemas de gestión integrados en WordPress.", "From product catalogs to business tools integrated into WordPress.")}
         </p>
 
       </div>
-       <div>
 
-
-        <h2 style={{ fontSize:"20px", marginBottom: "2rem" }}>
-        WordPress
-        </h2>
-
-      </div>
       <div>
         {projects.map((project, index) => (
           <ProjectCard

@@ -1,83 +1,35 @@
+import { useState } from "react";
 import { useLanguage } from "../language";
-import { useEffect, useRef } from "react";
+import type { Project } from "../data/proyect";
 
-interface ProjectCardProps {
-  index: number;
-  title: string;
-  type: string;
-  description: string;
-  technologies: string[];
-  url: string;
-}
-
-function ProjectCard({
-  index,
-  title,
-  type,
-  description,
-  technologies,
-  url,
-}: ProjectCardProps) {
+function ProjectCard({ index, title, description, technologies, image, url }: Project & { index: number }) {
   const t = useLanguage();
-  const containerRef = useRef<HTMLDivElement>(null);
-  const scalerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (containerRef.current && scalerRef.current) {
-        const containerWidth = containerRef.current.clientWidth;
-        const virtualWidth = 1280;
-                const scale = containerWidth / virtualWidth;
-                scalerRef.current.style.transform = `scale(${scale})`;
-      }
-    };
-
-    handleResize();
-
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const [live, setLive] = useState(false);
 
   return (
     <article>
-
-      <div className="project-preview-wrapper" ref={containerRef}>
-        <span className="project-index">
-          {String(index).padStart(2, "0")}
-        </span>
-
-
-        <div className="iframe-scaler" ref={scalerRef}>
-          <iframe
-            src={url}
-            sandbox="allow-scripts"
-            referrerPolicy="no-referrer"
-            title={t("Vista previa de ", "Preview of ") + title}
-            loading="lazy"
-            tabIndex={-1}
-          />
-        </div>
+      <div className="project-preview-wrapper">
+        {live ? (
+          <iframe src={url} sandbox="allow-scripts" referrerPolicy="no-referrer"
+            title={t("Vista previa de ", "Preview of ") + title} tabIndex={-1} />
+        ) : (
+          <img src={image} alt="" width="1280" height="800" loading="lazy" decoding="async" />
+        )}
+        <button type="button" className="preview-toggle" aria-pressed={live}
+          aria-label={t("Vista en vivo de ", "Live preview of ") + title}
+          onClick={() => setLive(!live)}>
+          {live ? t("Volver a captura", "Show screenshot") : t("Vista en vivo", "Live preview")}
+        </button>
       </div>
-
       <div>
-        <span>{type}</span>
-
+        <span className="project-domain">{String(index).padStart(2, "0")} / {new URL(url).hostname.replace(/^www\./, "")}</span>
         <h3>{title}</h3>
-
         <p>{description}</p>
-
         <div>
-          {technologies.map((technology) => (
-            <span key={technology}>{technology}</span>
-          ))}
+          {technologies.map(technology => <span key={technology}>{technology}</span>)}
         </div>
-
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href={url} target="_blank" rel="noopener noreferrer"
+          aria-label={t("Ver proyecto", "View project") + " · " + title}>
           {t("Ver proyecto", "View project")}
         </a>
       </div>

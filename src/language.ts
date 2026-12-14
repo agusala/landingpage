@@ -19,7 +19,9 @@ let language: Language = saved === 'es' || saved === 'en' ? saved :
 function applyLanguage(next: Language) {
   language = next;
   document.documentElement.lang = next;
-  document.title = 'Agustín Sala — ' + (next === 'es' ? 'Desarrollador de software' : 'Software Developer');
+  document.title = next === 'es'
+    ? 'Agustín Sala | Desarrollador Full Stack · Aplicaciones web y tiendas online'
+    : 'Agustín Sala | Full Stack Developer · Web Apps and Online Stores';
   document.querySelector('meta[name="description"]')?.setAttribute('content', next === 'es'
     ? 'Portfolio de Agustín Sala, desarrollador full stack de aplicaciones web y tiendas online.'
     : 'Agustín Sala’s portfolio. Full-stack development for web applications and online stores.');
